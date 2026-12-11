@@ -13,6 +13,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Generate Android Project
+        run: |
+          PY_FILE="QUALITY MUSIC.py"
+          if [ ! -f "$PY_FILE" ]; then
+            PY_FILE=$(ls *.py 2>/dev/null | head -n 1)
+          fi
+          python3 "$PY_FILE"
+          ls -la QUALITY-MUSIC
+
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
@@ -25,12 +34,13 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
+        working-directory: QUALITY-MUSIC
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK
         run: |
           mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/QUALITY-MUSIC.apk
+          cp QUALITY-MUSIC/app/build/outputs/apk/debug/app-debug.apk output/QUALITY-MUSIC.apk
 
       - name: Upload QUALITY-MUSIC.apk
         uses: actions/upload-artifact@v4
