@@ -15,12 +15,11 @@ jobs:
 
       - name: Generate Android Project
         run: |
-          PY_FILE="QUALITY MUSIC.py"
-          if [ ! -f "$PY_FILE" ]; then
-            PY_FILE=$(ls *.py 2>/dev/null | head -n 1)
+          python3 "QUALITY MUSIC.py"
+          if [ -f "update_dsp.py" ]; then
+            python3 update_dsp.py
           fi
-          python3 "$PY_FILE"
-          ls -la QUALITY-MUSIC
+
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
